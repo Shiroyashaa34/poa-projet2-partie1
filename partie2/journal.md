@@ -6,6 +6,19 @@ BENENES Nassim — HAI716I, sujet B : le jeu du tee-shirt.
 
 Simuler une population d'agents qui doivent tous finir avec la même couleur de tee-shirt, sans chef et sans vue d'ensemble, comparer des règles de mise à jour et expliquer ce que j'observe.
 
+## Protocole
+
+Le jeu : chaque agent porte rouge ou bleu au hasard au premier tour (une chance sur deux). À chaque tour je mélange la population et je fais des paires dans l'ordre. Chacun voit la couleur de son partenaire, puis tout le monde choisit sa couleur pour le tour suivant en même temps.
+
+- **100 agents.** C'est un nombre pair, donc personne ne reste sans partenaire. Assez grand pour que ce soit une vraie population, et assez petit pour lancer beaucoup de graines vite.
+- **Gains : +1 si même couleur, −1 sinon.** J'ai d'abord pensé à 1 / 0, mais avec la plus forte récompense cumulée ça bloque. Exemple : je porte rouge et je perds 3 fois. Avec 1 / 0, le rouge cumule 0 et le bleu aussi (je ne l'ai jamais porté), donc je ne change jamais. Avec −1, le rouge passe à −3, le bleu reste à 0, donc je change.
+- **Mémoire : les 10 derniers tours.** Le cours ne dit pas combien de tours un agent retient. Je prends une mémoire courte pour que les agents puissent oublier une vieille situation. Je ne suis pas sûr que 10 soit le bon chiffre, je le ferai varier à l'étape 3 si je prends la modif mémoire.
+- **En cas d'égalité, l'agent garde sa couleur.** Sinon il changerait de couleur au hasard sans raison.
+- **1000 tours maximum.** Au-delà, je compte la partie comme non convergée.
+- **200 graines (0 à 199).** Assez pour voir si une couleur gagne plus souvent que l'autre. Chaque règle est lancée avec les mêmes graines, donc avec les mêmes couleurs de départ : la comparaison entre règles est juste.
+
+Je compte la convergence au premier tour où les 100 agents portent la même couleur.
+
 ## Suivi
 
 ### Vendredi 27/11
@@ -21,3 +34,7 @@ J'ai rangé la partie 1 dans `partie1/` et créé `partie2/`. Le README à la ra
 #### Lecture du cours
 
 Le jeu du tee-shirt est dans le cours 5 (diapos 48 et 49). Il y a 4 règles : majorité simple, majorité par types, communication sur succès, plus forte récompense cumulée.
+
+#### Protocole
+
+Avant d'écrire le moteur, j'ai fixé ce que le cours ne dit pas : la taille de la population, les gains, la mémoire et ce qu'on fait en cas d'égalité (voir Protocole). Il fallait le décider avant, parce que le code du moteur en dépend.
