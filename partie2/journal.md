@@ -38,3 +38,13 @@ Le jeu du tee-shirt est dans le cours 5 (diapos 48 et 49). Il y a 4 règles : ma
 #### Protocole
 
 Avant d'écrire le moteur, j'ai fixé ce que le cours ne dit pas : la taille de la population, les gains, la mémoire et ce qu'on fait en cas d'égalité (voir Protocole). Il fallait le décider avant, parce que le code du moteur en dépend.
+
+#### Étape 1 : le moteur
+
+J'ai écrit le moteur dans `moteur.py`, sur le même modèle que la partie 1 : une fonction `partie` qui joue une partie, une fonction `experience` qui lance une partie par graine, et une fonction `afficher` pour les mesures.
+
+Dans `partie`, chaque agent garde une mémoire : une liste de ses derniers tours, avec sa couleur, la couleur de son partenaire et son gain. Quand la liste dépasse 10 tours, j'enlève le plus vieux.
+
+J'ai hésité entre faire changer les agents un par un ou tous en même temps. J'ai choisi tous en même temps : sinon, le premier qui change influence ceux qui décident après lui dans le même tour, et l'ordre de passage compterait.
+
+La partie s'arrête au premier tour où tout le monde a la même couleur, ou à 1000 tours. Elle renvoie le nombre de tours, la couleur gagnante, et le nombre de rouges au départ. Je garde ce dernier chiffre pour la question "quelle couleur l'emporte ?" : je pourrai voir si c'est la couleur déjà majoritaire au départ qui gagne.
