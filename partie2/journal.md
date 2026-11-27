@@ -19,6 +19,12 @@ Le jeu : chaque agent porte rouge ou bleu au hasard au premier tour (une chance 
 
 Je compte la convergence au premier tour où les 100 agents portent la même couleur.
 
+## Règles
+
+**Majorité simple** vient du cours (diapo 49) : l'agent prend la couleur qu'il a vue le plus souvent chez ses partenaires, sur ses 10 derniers tours. Je pense qu'elle marche bien quand une couleur est déjà majoritaire au départ, parce que tout le monde la voit plus souvent et la suit. Par contre si la population est presque à 50/50, chacun voit un peu de tout et ça peut hésiter longtemps.
+
+**Plus forte récompense cumulée** vient du cours aussi, c'est celle de Shoham et Tennenholtz (diapo 49) : l'agent additionne ce que chaque couleur lui a rapporté quand il la portait, sur ses 10 derniers tours, et prend celle qui a le plus rapporté. Le cours dit qu'elle converge presque sûrement et reste stable. Je pense qu'elle va être plus lente au début que la majorité, parce qu'un agent ne change qu'après avoir perdu plusieurs fois, mais qu'elle ne bloquera pas.
+
 ## Suivi
 
 ### Vendredi 27/11
@@ -48,3 +54,7 @@ Dans `partie`, chaque agent garde une mémoire : une liste de ses derniers tours
 J'ai hésité entre faire changer les agents un par un ou tous en même temps. J'ai choisi tous en même temps : sinon, le premier qui change influence ceux qui décident après lui dans le même tour, et l'ordre de passage compterait.
 
 La partie s'arrête au premier tour où tout le monde a la même couleur, ou à 1000 tours. Elle renvoie le nombre de tours, la couleur gagnante, et le nombre de rouges au départ. Je garde ce dernier chiffre pour la question "quelle couleur l'emporte ?" : je pourrai voir si c'est la couleur déjà majoritaire au départ qui gagne.
+
+#### Étape 1 : les règles du cours
+
+Le sujet demande au moins 2 règles du cours, dont la plus forte récompense cumulée. Je prends aussi la majorité simple. Les deux autres règles du cours demandent plus de choses : la majorité par types a besoin de groupes d'agents, et la communication sur succès a besoin que les agents s'envoient des messages. La majorité simple marche avec ce que le moteur a déjà, et elle est très différente de la récompense cumulée : l'une regarde ce que portent les autres, l'autre regarde ce que ça m'a rapporté.
