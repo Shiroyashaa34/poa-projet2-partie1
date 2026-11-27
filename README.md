@@ -2,8 +2,6 @@
 
 BENENES Nassim
 
-Master IASD, HAI716I, Université de Montpellier. Travail individuel.
-
 | Partie | Sujet | Dossier |
 |---|---|---|
 | Partie 1 | tournoi d'Axelrod modifié | [partie1/](partie1/README.md) |
