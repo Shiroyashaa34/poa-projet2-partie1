@@ -105,3 +105,26 @@ Ce que le cours ne dit pas, et que j'ai choisi :
 - **En cas d'égalité, l'agent garde sa couleur**, comme pour les autres règles.
 
 Pour coder cette règle j'ai dû modifier un peu le moteur : avant, chaque agent décidait seul avec sa mémoire. Maintenant le moteur donne toutes les mémoires à la règle, et c'est la règle qui décide pour tout le monde. Pour les deux premières règles ça ne change rien, elles décident toujours agent par agent.
+
+#### Étape 1 : résultats avec les 3 règles
+
+J'ai ajouté dans `etape1.py` une ligne qui compare chaque règle à la majorité simple, partie par partie (même graine = mêmes couleurs de départ). Elle affiche "parties identiques à la majorité simple : x / 200". Comme ça, si une nouvelle règle retombe sur une ancienne, je le vois tout de suite.
+
+J'ai relancé `python etape1.py` avec les 3 règles.
+
+![Résultats étape 1 avec 3 règles](captures/etape1_3regles.png)
+
+Les 3 règles convergent sur les 200 graines. La ligne de comparaison confirme l'impasse : 200 / 200 pour la récompense cumulée. Pour la majorité par types, 1 seule partie sur 200 est identique : c'est bien une autre règle.
+
+Ce que j'avais prévu, et ce qui s'est passé :
+- Récompense cumulée : j'avais écrit qu'elle serait plus lente que la majorité au début. C'est faux, elle a exactement la même vitesse, puisque c'est la même règle (voir l'impasse).
+- Majorité par types : j'avais prévu qu'elle irait plus vite. C'est vrai, et de beaucoup : 3,6 tours en moyenne contre 23. Je pense que c'est parce qu'un agent décide sur la mémoire de 25 agents : dès le premier tour il a 25 observations au lieu d'une, donc il voit tout de suite quelle couleur est majoritaire dans la population. Et comme tout son type voit la même mémoire, les 25 changent ensemble.
+- J'avais peur que ça oscille, parce que tout un type change d'un coup. Je ne le vois pas : le pire cas est 22 tours, moins que la moyenne de la majorité simple.
+
+Quelle couleur l'emporte ?
+
+Aucune. Rouge gagne 108 fois et bleu 92 fois sur 200 avec la majorité simple, 105 et 95 avec la majorité par types. Si c'était un pile ou face, un écart de quelques parties autour de 100 serait normal. Le jeu est symétrique : rien dans les règles ni dans les gains ne favorise une couleur.
+
+Ce qui décide, c'est la couleur de départ. Avec la majorité simple, la couleur gagnante était déjà majoritaire au départ dans 169 parties sur 200. Il y a 17 parties qui partent à 50 / 50, où aucune couleur n'est majoritaire, donc ça fait 169 sur 183 parties qui ont une majorité au départ. Je pense que c'est un effet boule de neige : la couleur la plus portée est la plus vue, donc plus d'agents la prennent, donc elle est encore plus vue au tour suivant. La couleur gagnante dépend donc du tirage du premier tour, c'est-à-dire de la graine. Et comme ce tirage est une chance sur deux pour chaque agent, sur beaucoup de graines chaque couleur gagne à peu près une fois sur deux.
+
+Les 14 parties où la couleur minoritaire a gagné quand même, je pense que ce sont des départs très proches de 50 / 50 : avec les paires au hasard, la couleur minoritaire peut être vue plus souvent pendant les premiers tours, et la boule de neige part dans l'autre sens. Je ne l'ai pas encore vérifié.
