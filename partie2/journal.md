@@ -25,6 +25,8 @@ Je compte la convergence au premier tour où les 100 agents portent la même cou
 
 **Plus forte récompense cumulée** vient du cours aussi, c'est celle de Shoham et Tennenholtz (diapo 49) : l'agent additionne ce que chaque couleur lui a rapporté quand il la portait, sur ses 10 derniers tours, et prend celle qui a le plus rapporté. Le cours dit qu'elle converge presque sûrement et reste stable. Je pense qu'elle va être plus lente au début que la majorité, parce qu'un agent ne change qu'après avoir perdu plusieurs fois, mais qu'elle ne bloquera pas.
 
+**Majorité par types** vient du cours (diapo 49) : les agents sont répartis en groupes (les types), et chaque agent met sa mémoire en commun avec ceux de son groupe. Il prend la couleur vue le plus souvent dans la mémoire de tout son groupe. J'ai pris 4 types de 25 agents. Je pense qu'elle va converger plus vite que la majorité simple : un agent ne décide plus sur 10 observations mais sur 250, donc il se trompe moins sur ce que porte la majorité. Par contre, tous les agents d'un même type voient la même mémoire, donc ils changent tous en même temps. Si deux types changent dans des sens opposés au même tour, ça peut osciller.
+
 ## Suivi
 
 ### Vendredi 27/11
@@ -87,8 +89,19 @@ Exemple, un agent a ces 4 tours en mémoire :
 
 Ce n'est pas un hasard de l'exemple. Chaque fois que je vois rouge, soit je portais rouge et j'ai gagné (+1 pour le rouge), soit je portais bleu et j'ai perdu (−1 pour le bleu). Dans les deux cas l'écart entre rouge et bleu bouge de 1 en faveur du rouge. Pareil pour le bleu. Donc comparer les récompenses, c'est compter les couleurs vues, comme la majorité. Et en cas d'égalité, les deux gardent leur couleur.
 
-Ça vient de mes choix, pas du cours : il faut 2 couleurs, des gains +1 / −1, et la même mémoire. Si une de ces conditions change (gains 1 / 0, gains différents selon la couleur, 3 couleurs), les deux règles ne font plus la même chose. Le cours les présente comme deux règles différentes, mais dans mon jeu elles sont équivalentes.
+Ça vient de mes choix, pas du cours : il faut 2 couleurs, des gains +1 / −1, et la même mémoire. Le cours présente les deux règles comme différentes, mais dans mon jeu elles sont équivalentes. Je pense que si une de ces conditions change (gains 1 / 0, gains différents selon la couleur, 3 couleurs), elles ne font plus la même chose, mais je ne l'ai pas encore mesuré. Les gains asymétriques de l'étape 3 pourraient le montrer.
 
-C'est mon choix des gains +1 / −1 qui a fait ça. Je l'avais pris pour que la récompense cumulée ne bloque pas (voir Protocole), sans vérifier ce que ça faisait à la comparaison avec la majorité.
+C'est mon choix des gains +1 / −1 qui a fait ça. En relisant le cours 4, j'ai vu que le jeu de coordination "de quel côté rouler" (diapo 38) utilise des gains 1 / 0 : 1 si les deux choisissent pareil, 0 sinon. C'est la même structure que le tee-shirt. Moi j'ai pris +1 / −1 pour que la récompense cumulée ne bloque pas (voir Protocole), sans vérifier ce que ça faisait à la comparaison avec la majorité. Avec 1 / 0 elle aurait bloqué, avec +1 / −1 elle devient la majorité : aucun des deux choix ne me donne deux règles du cours vraiment différentes.
 
 Je garde les deux règles dans le code, ça montre l'équivalence. Mais du coup je n'ai en vrai qu'une seule règle du cours, alors j'en ajoute une autre qui se comporte vraiment différemment.
+
+#### Étape 1 : une autre règle du cours, la majorité par types
+
+Je prends la majorité par types plutôt que la communication sur succès : elle demande juste de faire des groupes, pas d'inventer un système de messages.
+
+Ce que le cours ne dit pas, et que j'ai choisi :
+- **4 types de 25 agents.** Assez de groupes pour qu'ils puissent ne pas être d'accord entre eux, et assez d'agents par groupe pour que la mémoire commune soit grande (25 × 10 = 250 tours).
+- **Le type d'un agent, c'est son numéro modulo 4.** Les paires sont tirées au hasard, donc la façon de faire les groupes ne change rien, il faut juste qu'ils soient fixes.
+- **En cas d'égalité, l'agent garde sa couleur**, comme pour les autres règles.
+
+Pour coder cette règle j'ai dû modifier un peu le moteur : avant, chaque agent décidait seul avec sa mémoire. Maintenant le moteur donne toutes les mémoires à la règle, et c'est la règle qui décide pour tout le monde. Pour les deux premières règles ça ne change rien, elles décident toujours agent par agent.
