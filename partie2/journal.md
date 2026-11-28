@@ -58,3 +58,37 @@ La partie s'arrête au premier tour où tout le monde a la même couleur, ou à 
 #### Étape 1 : les règles du cours
 
 Le sujet demande au moins 2 règles du cours, dont la plus forte récompense cumulée. Je prends aussi la majorité simple. Les deux autres règles du cours demandent plus de choses : la majorité par types a besoin de groupes d'agents, et la communication sur succès a besoin que les agents s'envoient des messages. La majorité simple marche avec ce que le moteur a déjà, et elle est très différente de la récompense cumulée : l'une regarde ce que portent les autres, l'autre regarde ce que ça m'a rapporté.
+
+### Samedi 28/11
+
+#### Étape 1 : premiers résultats
+
+J'ai lancé `python etape1.py` : les 2 règles, 100 agents, mémoire 10, graines 0 à 199.
+
+![Résultats étape 1](captures/etape1.png)
+
+Les 200 parties convergent avec les deux règles, en 23 tours en moyenne (entre 9 et 54). Mais les deux règles donnent exactement les mêmes chiffres. J'ai vérifié graine par graine : les 200 parties sont identiques.
+
+#### Impasse : la majorité simple et la récompense cumulée font la même chose
+
+Au début je pensais à un bug, mais non : avec mes choix, les deux règles sont la même règle.
+
+Exemple, un agent a ces 4 tours en mémoire :
+
+| Je porte | Je vois | Gain |
+|---|---|---|
+| rouge | rouge | +1 |
+| rouge | bleu | −1 |
+| bleu | rouge | −1 |
+| bleu | rouge | −1 |
+
+- Majorité simple : j'ai vu 3 rouges et 1 bleu, je prends rouge.
+- Récompense cumulée : rouge = +1 − 1 = 0, bleu = −1 − 1 = −2, je prends rouge aussi.
+
+Ce n'est pas un hasard de l'exemple. Chaque fois que je vois rouge, soit je portais rouge et j'ai gagné (+1 pour le rouge), soit je portais bleu et j'ai perdu (−1 pour le bleu). Dans les deux cas l'écart entre rouge et bleu bouge de 1 en faveur du rouge. Pareil pour le bleu. Donc comparer les récompenses, c'est compter les couleurs vues, comme la majorité. Et en cas d'égalité, les deux gardent leur couleur.
+
+Ça vient de mes choix, pas du cours : il faut 2 couleurs, des gains +1 / −1, et la même mémoire. Si une de ces conditions change (gains 1 / 0, gains différents selon la couleur, 3 couleurs), les deux règles ne font plus la même chose. Le cours les présente comme deux règles différentes, mais dans mon jeu elles sont équivalentes.
+
+C'est mon choix des gains +1 / −1 qui a fait ça. Je l'avais pris pour que la récompense cumulée ne bloque pas (voir Protocole), sans vérifier ce que ça faisait à la comparaison avec la majorité.
+
+Je garde les deux règles dans le code, ça montre l'équivalence. Mais du coup je n'ai en vrai qu'une seule règle du cours, alors j'en ajoute une autre qui se comporte vraiment différemment.
