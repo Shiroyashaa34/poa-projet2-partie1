@@ -37,7 +37,7 @@ def partie(regle, nb_agents, rng, memoire=10, max_tours=1000):
                 memoires[j].pop(0)
 
         # tout le monde change (ou garde) sa couleur en même temps
-        couleurs = [regle.choisir(memoires[a], couleurs[a], rng) for a in range(nb_agents)]
+        couleurs = regle.choisir_tous(memoires, couleurs, rng)
 
         if len(set(couleurs)) == 1:
             return tour, couleurs[0], rouges_depart
