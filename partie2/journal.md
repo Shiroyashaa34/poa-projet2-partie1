@@ -27,6 +27,10 @@ Je compte la convergence au premier tour où les 100 agents portent la même cou
 
 **Majorité par types** vient du cours (diapo 49) : les agents sont répartis en groupes (les types), et chaque agent met sa mémoire en commun avec ceux de son groupe. Il prend la couleur vue le plus souvent dans la mémoire de tout son groupe. J'ai pris 4 types de 25 agents. Je pense qu'elle va converger plus vite que la majorité simple : un agent ne décide plus sur 10 observations mais sur 250, donc il se trompe moins sur ce que porte la majorité. Par contre, tous les agents d'un même type voient la même mémoire, donc ils changent tous en même temps. Si deux types changent dans des sens opposés au même tour, ça peut osciller.
 
+**Imitation au hasard** ne vient pas du cours, c'est l'idée du modèle du votant (voter model, Clifford et Sudbury 1973, Holley et Liggett 1975) : chacun copie l'avis d'un voisin pris au hasard. Ici, après chaque tour, l'agent prend la couleur de son partenaire avec une chance sur deux, sinon il garde la sienne. Il n'a pas besoin de mémoire. Je pense qu'elle va être lente et pas toujours converger en 1000 tours, parce que personne ne regarde quelle couleur est majoritaire : le nombre de rouges monte et descend au hasard jusqu'à toucher 0 ou 100. Par contre je pense que la couleur majoritaire au départ gagnera moins souvent qu'avec la majorité simple, vu qu'aucun agent ne la favorise.
+
+**Majorité à seuil** ne vient pas du cours non plus, c'est l'idée des modèles à seuil de Granovetter (1978) : on ne suit le groupe que si assez de monde le fait. Ici l'agent ne change de couleur que si au moins 70 % de sa mémoire montre l'autre couleur, sinon il garde la sienne. Je pense qu'elle va bien marcher quand une couleur est nettement majoritaire au départ, parce que les agents de l'autre couleur verront vite 70 % en face. Par contre si on part près de 50/50, presque personne n'atteint 70 % et tout le monde garde sa couleur, donc ça peut bloquer et ne jamais converger.
+
 ## Suivi
 
 ### Vendredi 27/11
@@ -128,3 +132,13 @@ Aucune. Rouge gagne 108 fois et bleu 92 fois sur 200 avec la majorité simple, 1
 Ce qui décide, c'est la couleur de départ. Avec la majorité simple, la couleur gagnante était déjà majoritaire au départ dans 169 parties sur 200. Il y a 17 parties qui partent à 50 / 50, où aucune couleur n'est majoritaire, donc ça fait 169 sur 183 parties qui ont une majorité au départ. Je pense que c'est un effet boule de neige : la couleur la plus portée est la plus vue, donc plus d'agents la prennent, donc elle est encore plus vue au tour suivant. La couleur gagnante dépend donc du tirage du premier tour, c'est-à-dire de la graine. Et comme ce tirage est une chance sur deux pour chaque agent, sur beaucoup de graines chaque couleur gagne à peu près une fois sur deux.
 
 Les 14 parties où la couleur minoritaire a gagné quand même, je pense que ce sont des départs très proches de 50 / 50 : avec les paires au hasard, la couleur minoritaire peut être vue plus souvent pendant les premiers tours, et la boule de neige part dans l'autre sens. Je ne l'ai pas encore vérifié.
+
+### Dimanche 29/11
+
+#### Étape 2 : choix des deux règles
+
+Pour l'étape 2 il faut au moins 2 règles qui ne sont pas dans le cours. Je voulais une règle sans mémoire et une avec, pour pouvoir les comparer aux règles de l'étape 1.
+
+Pour la première j'ai pensé à imiter son partenaire. En faisant un exemple sur papier, je me suis rendu compte d'un problème : si un rouge et un bleu sont en paire et qu'ils se copient en même temps, ils échangent juste leurs couleurs. Il reste un rouge et un bleu. J'ai peur que le nombre de rouges ne bouge jamais comme ça. Du coup je fais imiter seulement une fois sur deux, comme ça dans une paire rouge-bleu parfois un seul des deux change. J'ai hésité sur la proba, j'ai pris 1/2 parce que c'est le plus simple.
+
+Pour la deuxième je prends la majorité à seuil. C'est comme la majorité simple mais plus têtue : avec 10 tours en mémoire, la majorité simple change dès 6 contre 4, la majorité à seuil attend 7 contre 3. J'ai pris 70 % parce que c'est au-dessus de 50 % sans être trop haut, sinon les agents ne changeraient presque jamais. Au début de la partie, quand la mémoire a moins de 10 tours, je prends 70 % de ce qu'il y a.
