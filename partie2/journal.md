@@ -169,3 +169,27 @@ Pour répondre à la question du sujet :
 - La moins sûre et la plus lente : l'imitation au hasard, parce qu'elle n'a pas de mémoire et ne suit pas la majorité.
 
 Ce que j'en retiens : les règles qui regardent ce que porte la majorité (avec de la mémoire) convergent vite et sûrement. Sans mémoire, on dépend du hasard. J'ai l'impression que plus la mémoire est grande plus c'est rapide (la majorité par types avec ses 250 tours est la plus rapide), mais je ne l'ai pas vraiment mesuré. La modif mémoire de l'étape 3 pourrait le montrer.
+
+#### Étape 3 : choix des deux modifs
+
+Il faut au moins 2 modifs parmi têtus, mémoire, voisinage et gains asymétriques. Je prends les têtus et la mémoire.
+
+La mémoire parce qu'à la fin de l'étape 2 j'ai eu l'impression que plus la mémoire est grande plus ça converge vite, sans l'avoir mesuré. Là je peux le tester. Les têtus parce que je veux voir si une petite minorité qui ne change jamais peut imposer sa couleur à tout le monde. Le voisinage et les gains asymétriques m'intéressaient aussi, mais c'est plus long à coder et il me reste peu de temps.
+
+Pour les deux modifs je garde la majorité simple, puisque c'est ma référence de l'étape 1 (23 tours en moyenne, 200 / 200). Mêmes graines (0 à 199), 100 agents, 1000 tours max, et je change un seul paramètre à la fois.
+
+**Têtus** : les k premiers agents portent rouge et ne changent jamais, quoi qu'ils voient. Les autres sont tirés au hasard comme avant et jouent la majorité simple. Je teste k = 0, 2, 5, 10, 20. Avec des têtus rouges, tout le monde en bleu devient impossible, donc une partie converge seulement si tout le monde finit en rouge.
+
+**Mémoire** : la majorité simple avec une mémoire de 1, 3, 5, 10 et 30 tours. 10 c'est ce que j'avais jusqu'ici.
+
+#### Étape 3 : prédictions (avant de lancer)
+
+Têtus :
+- Avec 2 têtus, je pense que ça ne change presque rien au début : la couleur majoritaire au départ prend le dessus comme d'habitude. Mais quand c'est le bleu qui gagne, les 2 têtus restent rouges et la partie ne peut pas converger. J'ai peur qu'à peu près la moitié des parties ne convergent pas en 1000 tours.
+- Plus il y a de têtus, plus le rouge devrait gagner souvent, parce que les autres croisent plus souvent du rouge. Je pense qu'avec 20 têtus le rouge gagne presque toujours. Pour le nombre à partir duquel le rouge gagne à tous les coups, je dirais entre 10 et 20, mais je ne suis pas sûr du tout.
+- Quand le rouge gagne, je pense que ça va plus vite qu'avec 0 têtu, puisque les têtus poussent dans le même sens.
+
+Mémoire :
+- Avec 1 tour de mémoire, la majorité simple revient à copier son dernier partenaire. C'est le problème que j'avais vu à l'étape 2 : dans une paire rouge-bleu les deux échangent leurs couleurs. Je pense que ça ne converge jamais, ou presque.
+- Avec 3 et 5, je pense que ça converge mais plus lentement qu'avec 10, parce que les agents voient trop peu de partenaires et se trompent plus souvent sur la couleur majoritaire.
+- Avec 30, d'après mon impression de l'étape 2 ça devrait être le plus rapide. Mais je me demande si les agents ne vont pas réagir trop lentement : ils se souviennent de vieux tours où il y avait encore beaucoup de l'autre couleur. Je mise quand même sur plus rapide que 10.
