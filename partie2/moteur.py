@@ -12,10 +12,14 @@ def gain(ma_couleur, couleur_vue):
     return 1 if ma_couleur == couleur_vue else -1
 
 
-def partie(regle, nb_agents, rng, memoire=10, max_tours=1000):
+def partie(regle, nb_agents, rng, memoire=10, max_tours=1000, tetus=0):
     """Joue jusqu'à ce que tous aient la même couleur (ou max_tours).
+    Les tetus premiers agents sont rouges et ne changent jamais.
     Renvoie (tours, couleur gagnante ou None, rouges au départ)."""
     couleurs = [rng.choice(COULEURS) for _ in range(nb_agents)]
+    # on tire tout le monde avant : les non-têtus ont les mêmes couleurs qu'avec 0 têtu
+    for a in range(tetus):
+        couleurs[a] = ROUGE
     rouges_depart = couleurs.count(ROUGE)
     memoires = [[] for _ in range(nb_agents)]
 
@@ -38,6 +42,8 @@ def partie(regle, nb_agents, rng, memoire=10, max_tours=1000):
 
         # tout le monde change (ou garde) sa couleur en même temps
         couleurs = regle.choisir_tous(memoires, couleurs, rng)
+        for a in range(tetus):
+            couleurs[a] = ROUGE
 
         if len(set(couleurs)) == 1:
             return tour, couleurs[0], rouges_depart
@@ -45,12 +51,12 @@ def partie(regle, nb_agents, rng, memoire=10, max_tours=1000):
     return max_tours, None, rouges_depart
 
 
-def experience(regle, nb_graines=200, nb_agents=100, memoire=10, max_tours=1000):
+def experience(regle, nb_graines=200, nb_agents=100, memoire=10, max_tours=1000, tetus=0):
     """Une partie par graine, de 0 à nb_graines-1."""
     resultats = []
     for graine in range(nb_graines):
         rng = random.Random(graine)
-        resultats.append(partie(regle, nb_agents, rng, memoire, max_tours))
+        resultats.append(partie(regle, nb_agents, rng, memoire, max_tours, tetus))
     return resultats
 
 
