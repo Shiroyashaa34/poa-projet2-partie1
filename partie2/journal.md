@@ -193,3 +193,27 @@ Mémoire :
 - Avec 1 tour de mémoire, la majorité simple revient à copier son dernier partenaire. C'est le problème que j'avais vu à l'étape 2 : dans une paire rouge-bleu les deux échangent leurs couleurs. Je pense que ça ne converge jamais, ou presque.
 - Avec 3 et 5, je pense que ça converge mais plus lentement qu'avec 10, parce que les agents voient trop peu de partenaires et se trompent plus souvent sur la couleur majoritaire.
 - Avec 30, d'après mon impression de l'étape 2 ça devrait être le plus rapide. Mais je me demande si les agents ne vont pas réagir trop lentement : ils se souviennent de vieux tours où il y avait encore beaucoup de l'autre couleur. Je mise quand même sur plus rapide que 10.
+
+#### Étape 3 : résultats têtus
+
+J'ai ajouté un paramètre `tetus` au moteur : on tire toute la population au hasard comme avant, puis on met les k premiers agents en rouge, et après chaque tour on les remet en rouge quoi que dise la règle. Comme ça les autres agents ont les mêmes couleurs de départ qu'avec 0 têtu. Le lanceur c'est `etape3_tetus.py`.
+
+J'ai lancé `python etape3_tetus.py`.
+
+![Résultats étape 3 têtus](captures/etape3_tetus.png)
+
+Avec 0 têtu je retombe exactement sur la majorité simple de l'étape 1 (23 tours, 169 / 200), donc l'ajout dans le moteur ne casse rien. Et dès qu'il y a des têtus le bleu ne gagne plus jamais, c'est normal puisque le tout bleu est impossible.
+
+Pour la ligne "majoritaire au départ", les têtus comptent comme des rouges. Avec 20 têtus le rouge part donc presque toujours en tête, c'est pour ça qu'on a 199 / 200.
+
+Ce que j'avais prévu, et ce qui s'est passé :
+- 2 têtus : j'avais prévu qu'à peu près la moitié des parties ne convergeraient pas. Le sens est bon mais j'ai exagéré : 50 parties sur 200 ne convergent pas, donc un quart. Et le rouge gagne 150 fois alors qu'avec 0 têtu il gagnait 108 fois. Donc 2 têtus suffisent déjà à faire basculer une quarantaine de parties vers le rouge, je ne pensais pas que ça compterait autant.
+- Plus de têtus, plus le rouge gagne : c'est le cas, 150 puis 191 puis 200 et 200 parties gagnées par le rouge.
+- Le nombre de têtus à partir duquel le rouge gagne à tous les coups : j'avais dit entre 10 et 20, c'est plus bas. Avec 10 têtus c'est déjà 200 / 200, et avec 5 c'est 191 / 200. Donc sur mes 200 graines c'est entre 5 et 10.
+- Quand le rouge gagne ça va plus vite : c'est le cas, 21,3 tours avec 2 têtus, 18,3 avec 5, 14,3 avec 10, 10,2 avec 20, contre 23 sans têtu.
+
+Le résultat qui m'étonne le plus c'est avec 10 têtus. Le rouge gagne les 200 parties, mais il n'était majoritaire au départ que dans 173. Il y a 6 départs à égalité, donc dans 21 parties le bleu était majoritaire au départ et c'est quand même le rouge qui gagne. 10 agents sur 100 qui ne bougent pas suffisent à renverser une majorité.
+
+Pourquoi ça marche, je pense : au début la plupart des parties sont proches de 50 / 50, donc la majorité de chaque agent tient à peu de choses. Un têtu montre toujours du rouge, et il ne passe jamais au bleu même quand le bleu gagne du terrain. Ça penche les mémoires vers le rouge juste au moment où ça se joue, et la boule de neige part du côté rouge.
+
+Pourquoi les parties à 2 têtus bloquent : je pense que dans ces 50 parties tous les autres sont passés au bleu et que seuls les 2 têtus restent rouges. Un agent ne croise un têtu qu'environ 2 fois sur 99, donc il n'a presque jamais plus d'un rouge dans ses 10 derniers tours, et la majorité de sa mémoire reste bleue. Personne ne rebascule, et on attend jusqu'à 1000 tours. Je ne l'ai pas vérifié, il faudrait afficher les couleurs à la fin de ces parties.
