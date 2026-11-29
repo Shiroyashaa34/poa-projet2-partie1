@@ -142,3 +142,30 @@ Pour l'étape 2 il faut au moins 2 règles qui ne sont pas dans le cours. Je vou
 Pour la première j'ai pensé à imiter son partenaire. En faisant un exemple sur papier, je me suis rendu compte d'un problème : si un rouge et un bleu sont en paire et qu'ils se copient en même temps, ils échangent juste leurs couleurs. Il reste un rouge et un bleu. J'ai peur que le nombre de rouges ne bouge jamais comme ça. Du coup je fais imiter seulement une fois sur deux, comme ça dans une paire rouge-bleu parfois un seul des deux change. J'ai hésité sur la proba, j'ai pris 1/2 parce que c'est le plus simple.
 
 Pour la deuxième je prends la majorité à seuil. C'est comme la majorité simple mais plus têtue : avec 10 tours en mémoire, la majorité simple change dès 6 contre 4, la majorité à seuil attend 7 contre 3. J'ai pris 70 % parce que c'est au-dessus de 50 % sans être trop haut, sinon les agents ne changeraient presque jamais. Au début de la partie, quand la mémoire a moins de 10 tours, je prends 70 % de ce qu'il y a.
+
+#### Étape 2 : résultats
+
+J'ai écrit `etape2.py` sur le modèle de `etape1.py`, avec les 5 règles : les 3 du cours et les 2 nouvelles. Mêmes paramètres et mêmes graines (0 à 199), et la ligne qui compare chaque règle à la majorité simple.
+
+J'ai lancé `python etape2.py`.
+
+![Résultats étape 2](captures/etape2.png)
+
+Les deux nouvelles règles ne retombent pas sur la majorité simple : 0 partie identique sur 200 pour l'imitation, 7 sur 200 pour la majorité à seuil.
+
+Ce que j'avais prévu, et ce qui s'est passé :
+- Imitation au hasard : j'avais prévu qu'elle serait lente et qu'elle ne convergerait pas toujours. C'est le cas : 281 tours en moyenne, contre 23 pour la majorité simple, et une partie n'a pas convergé en 1000 tours (199 / 200).
+- Imitation au hasard : j'avais aussi prévu que la couleur majoritaire au départ gagnerait moins souvent. C'est encore plus net que ce que je pensais : elle gagne 91 fois sur 199, à peu près une fois sur deux. Avec la majorité simple c'était 169 sur 200.
+- Majorité à seuil : j'avais prévu qu'elle marcherait bien quand une couleur domine au départ, c'est le cas (166 sur 200). Elle est un peu plus lente que la majorité simple (28,4 tours contre 23), ce qui colle avec le fait qu'elle est plus têtue.
+- Majorité à seuil : par contre j'avais peur qu'elle bloque près de 50 / 50, et ça n'arrive pas. Elle converge 200 fois sur 200, et le pire cas est 54 tours, comme la majorité simple.
+
+Pourquoi l'imitation est si lente : personne ne regarde quelle couleur est majoritaire. À chaque tour, dans les paires rouge-bleu, le nombre de rouges monte ou descend un peu au hasard. Il n'y a rien qui pousse vers la couleur majoritaire, donc ça avance comme une marche au hasard jusqu'à toucher 0 ou 100, et ça prend longtemps. C'est aussi pour ça que la couleur de départ ne compte presque plus : partir à 55 rouges ne donne pas beaucoup d'avance si le nombre de rouges se promène au hasard pendant 200 tours.
+
+Pourquoi le seuil ne bloque pas, je pense que ça vient du début de la partie. Au premier tour, un agent n'a qu'un tour en mémoire : s'il a vu l'autre couleur, ça fait 1 sur 1, donc 100 %, et il change. Pendant les premiers tours la mémoire est courte, donc 70 % est facile à atteindre, et la boule de neige a le temps de partir avant que la mémoire soit pleine. Je ne l'ai pas vérifié, il faudrait regarder la partie tour par tour.
+
+Pour répondre à la question du sujet :
+- Laquelle converge le plus vite : la majorité par types, 3,6 tours en moyenne. Elle décide sur la mémoire de 25 agents, donc elle voit tout de suite la couleur majoritaire.
+- Laquelle converge le plus sûrement : la majorité simple, la récompense cumulée, la majorité par types et la majorité à seuil convergent toutes 200 fois sur 200. Parmi elles, la majorité par types a aussi le pire cas le plus court (22 tours), donc c'est la plus sûre.
+- La moins sûre et la plus lente : l'imitation au hasard, parce qu'elle n'a pas de mémoire et ne suit pas la majorité.
+
+Ce que j'en retiens : les règles qui regardent ce que porte la majorité (avec de la mémoire) convergent vite et sûrement. Sans mémoire, on dépend du hasard. J'ai l'impression que plus la mémoire est grande plus c'est rapide (la majorité par types avec ses 250 tours est la plus rapide), mais je ne l'ai pas vraiment mesuré. La modif mémoire de l'étape 3 pourrait le montrer.
