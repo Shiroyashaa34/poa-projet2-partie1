@@ -239,3 +239,7 @@ Pour la mémoire 1, ce n'est pas un hasard. Avec 1 tour en mémoire, l'agent pre
 Pourquoi une grande mémoire est plus lente, je pense que c'est ce que je craignais : un agent avec 30 tours en mémoire se souvient d'un moment où on était encore proche de 50 / 50. Quand une couleur commence à gagner, il met plus de temps à s'en rendre compte, parce que ses vieux tours pèsent autant que les nouveaux. Avec 3 ou 5 tours, sa mémoire ne contient que ce qui vient de se passer, il suit le mouvement tout de suite. Mais il en faut quand même plus d'un, sinon on retombe sur l'échange.
 
 Du coup mon impression de la fin de l'étape 2 était fausse : plus de mémoire ne veut pas dire plus rapide. La majorité par types n'est pas rapide parce qu'elle a une grande mémoire, mais parce qu'elle regroupe ce que 25 agents ont vu en même temps. Ce sont beaucoup d'observations, mais toutes récentes. Une grande mémoire pour un seul agent, c'est aussi beaucoup d'observations, mais vieilles.
+
+#### Bilan
+
+Aucune couleur ne l'emporte, c'est la couleur majoritaire au départ qui gagne presque toujours. La plus rapide et la plus sûre c'est la majorité par types, la pire c'est l'imitation au hasard. La majorité simple et la majorité à seuil marchent bien toutes les deux. La récompense cumulée, avec mes gains, c'est la majorité simple. À l'étape 3 : 10 têtus sur 100 suffisent à imposer leur couleur, et une mémoire de 3 ou 5 tours va plus vite qu'une grande.
