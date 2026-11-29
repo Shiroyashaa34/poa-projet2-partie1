@@ -61,3 +61,32 @@ class MajoriteParTypes(Regle):
             total[t] += len(memoire)
         return [majorite(rouges[a % self.nb_types], total[a % self.nb_types] - rouges[a % self.nb_types], c)
                 for a, c in enumerate(couleurs)]
+
+
+class ImitationHasard(Regle):
+    """Prend la couleur de son dernier partenaire avec une proba p, sinon garde la sienne (hors cours)."""
+
+    def __init__(self, p=0.5):
+        self.p = p
+        self.nom = f"IMITATION HASARD ({p})"
+
+    def choisir(self, memoire, ma_couleur, rng):
+        if memoire and rng.random() < self.p:
+            return memoire[-1][1]  # couleur vue au dernier tour
+        return ma_couleur
+
+
+class MajoriteSeuil(Regle):
+    """Change seulement si au moins seuil % de la mémoire montre l'autre couleur (hors cours)."""
+
+    def __init__(self, seuil=70):
+        self.seuil = seuil
+        self.nom = f"MAJORITE SEUIL ({seuil} %)"
+
+    def choisir(self, memoire, ma_couleur, rng):
+        autre = BLEU if ma_couleur == ROUGE else ROUGE
+        vues_autre = sum(1 for _, vue, _ in memoire if vue == autre)
+        # en entiers pour éviter les arrondis : vues_autre / len >= seuil / 100
+        if memoire and vues_autre * 100 >= self.seuil * len(memoire):
+            return autre
+        return ma_couleur
