@@ -16,6 +16,7 @@ Le jeu : chaque agent porte rouge ou bleu au hasard au premier tour (une chance 
 - **En cas d'égalité, l'agent garde sa couleur.** Sinon il changerait de couleur au hasard sans raison.
 - **1000 tours maximum.** Au-delà, je compte la partie comme non convergée.
 - **200 graines (0 à 199).** Assez pour voir si une couleur gagne plus souvent que l'autre. Chaque règle est lancée avec les mêmes graines, donc avec les mêmes couleurs de départ : la comparaison entre règles est juste.
+- **Étape 3 : têtus et mémoire.** Je garde la majorité simple comme référence et je change un seul paramètre à la fois : 0, 2, 5, 10 et 20 têtus rouges, puis une mémoire de 1, 3, 5, 10 et 30 tours. Les raisons du choix sont dans le suivi (dimanche 29/11).
 
 Je compte la convergence au premier tour où les 100 agents portent la même couleur.
 
@@ -174,7 +175,7 @@ Ce que j'en retiens : les règles qui regardent ce que porte la majorité (avec 
 
 Il faut au moins 2 modifs parmi têtus, mémoire, voisinage et gains asymétriques. Je prends les têtus et la mémoire.
 
-La mémoire parce qu'à la fin de l'étape 2 j'ai eu l'impression que plus la mémoire est grande plus ça converge vite, sans l'avoir mesuré. Là je peux le tester. Les têtus parce que je veux voir si une petite minorité qui ne change jamais peut imposer sa couleur à tout le monde. Le voisinage et les gains asymétriques m'intéressaient aussi, mais c'est plus long à coder et il me reste peu de temps.
+La mémoire parce qu'à la fin de l'étape 2 j'ai eu l'impression que plus la mémoire est grande plus ça converge vite, sans l'avoir mesuré. Là je peux le tester. Les têtus parce que je veux voir si une petite minorité qui ne change jamais peut imposer sa couleur à tout le monde.
 
 Pour les deux modifs je garde la majorité simple, puisque c'est ma référence de l'étape 1 (23 tours en moyenne, 200 / 200). Mêmes graines (0 à 199), 100 agents, 1000 tours max, et je change un seul paramètre à la fois.
 
@@ -243,3 +244,9 @@ Du coup mon impression de la fin de l'étape 2 était fausse : plus de mémoire 
 #### Bilan
 
 Aucune couleur ne l'emporte, c'est la couleur majoritaire au départ qui gagne presque toujours. La plus rapide et la plus sûre c'est la majorité par types, la pire c'est l'imitation au hasard. La majorité simple et la majorité à seuil marchent bien toutes les deux. La récompense cumulée, avec mes gains, c'est la majorité simple. À l'étape 3 : 10 têtus sur 100 suffisent à imposer leur couleur, et une mémoire de 3 ou 5 tours va plus vite qu'une grande.
+
+## Impasses
+
+- Avec mes gains +1 / −1, la plus forte récompense cumulée fait exactement la même chose que la majorité simple (200 parties identiques sur 200). J'ai ajouté la majorité par types pour avoir une vraie deuxième règle du cours (voir samedi 28/11).
+- L'imitation pure ne peut pas converger : dans une paire rouge-bleu, les deux échangent leurs couleurs. J'ai mis une proba de 1/2 (voir dimanche 29/11, étape 2). La mémoire de 1 tour à l'étape 3 le confirme : 0 partie sur 200.
+- Je n'ai pas vérifié trois explications (les parties où la minorité gagne, pourquoi le seuil ne bloque pas, les parties bloquées à 2 têtus). Il faudrait afficher les parties tour par tour.
