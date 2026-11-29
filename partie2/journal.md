@@ -217,3 +217,25 @@ Le résultat qui m'étonne le plus c'est avec 10 têtus. Le rouge gagne les 200 
 Pourquoi ça marche, je pense : au début la plupart des parties sont proches de 50 / 50, donc la majorité de chaque agent tient à peu de choses. Un têtu montre toujours du rouge, et il ne passe jamais au bleu même quand le bleu gagne du terrain. Ça penche les mémoires vers le rouge juste au moment où ça se joue, et la boule de neige part du côté rouge.
 
 Pourquoi les parties à 2 têtus bloquent : je pense que dans ces 50 parties tous les autres sont passés au bleu et que seuls les 2 têtus restent rouges. Un agent ne croise un têtu qu'environ 2 fois sur 99, donc il n'a presque jamais plus d'un rouge dans ses 10 derniers tours, et la majorité de sa mémoire reste bleue. Personne ne rebascule, et on attend jusqu'à 1000 tours. Je ne l'ai pas vérifié, il faudrait afficher les couleurs à la fin de ces parties.
+
+#### Étape 3 : résultats mémoire
+
+Pour la mémoire je n'ai rien eu à changer dans le moteur, c'était déjà un paramètre. Le lanceur c'est `etape3_memoire.py`, il fait la majorité simple avec une mémoire de 1, 3, 5, 10 et 30.
+
+J'ai lancé `python etape3_memoire.py`.
+
+![Résultats étape 3 mémoire](captures/etape3_memoire.png)
+
+Avec une mémoire de 10 je retombe sur la référence (23 tours, 169 / 200).
+
+Ce que j'avais prévu, et ce qui s'est passé :
+- Mémoire 1 : j'avais prévu que ça ne convergerait jamais, ou presque. C'est jamais : 0 / 200.
+- Mémoire 3 et 5 : j'avais prévu que ce serait plus lent qu'avec 10. C'est le contraire : 19,2 et 18,8 tours en moyenne, contre 23.
+- Mémoire 30 : j'avais misé sur plus rapide que 10, c'est le plus lent, 26,3 tours en moyenne et 66 au pire. Mon doute était le bon.
+- Par contre de 3 à 30 tout converge 200 / 200, et la couleur majoritaire au départ gagne à peu près autant (entre 161 et 169 sur 200). La mémoire change surtout la vitesse, pas qui gagne.
+
+Pour la mémoire 1, ce n'est pas un hasard. Avec 1 tour en mémoire, l'agent prend la couleur de son dernier partenaire. Dans une paire rouge-bleu les deux échangent leurs couleurs, dans une paire de même couleur rien ne change. Donc le nombre de rouges reste exactement le même à chaque tour, et la partie ne peut jamais finir. C'est le problème que j'avais vu à l'étape 2 avec l'imitation, et c'est pour ça que j'avais mis une proba de 1/2.
+
+Pourquoi une grande mémoire est plus lente, je pense que c'est ce que je craignais : un agent avec 30 tours en mémoire se souvient d'un moment où on était encore proche de 50 / 50. Quand une couleur commence à gagner, il met plus de temps à s'en rendre compte, parce que ses vieux tours pèsent autant que les nouveaux. Avec 3 ou 5 tours, sa mémoire ne contient que ce qui vient de se passer, il suit le mouvement tout de suite. Mais il en faut quand même plus d'un, sinon on retombe sur l'échange.
+
+Du coup mon impression de la fin de l'étape 2 était fausse : plus de mémoire ne veut pas dire plus rapide. La majorité par types n'est pas rapide parce qu'elle a une grande mémoire, mais parce qu'elle regroupe ce que 25 agents ont vu en même temps. Ce sont beaucoup d'observations, mais toutes récentes. Une grande mémoire pour un seul agent, c'est aussi beaucoup d'observations, mais vieilles.
